@@ -1,0 +1,160 @@
+@use '../../../../../styles/variables' as *;
+
+.cursor-panel {
+  padding: $spacing-sm;
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    margin: 0 0 $spacing-sm 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $text-secondary;
+
+    mat-icon {
+      font-size: 1.125rem;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.add-cursor {
+  display: flex;
+  gap: $spacing-xs;
+  align-items: flex-start;
+  margin-bottom: $spacing-sm;
+
+  .name-input {
+    flex: 0 0 100px;
+  }
+
+  .time-input {
+    flex: 1;
+  }
+
+  mat-form-field {
+    ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+  }
+}
+
+.cursor-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-sm;
+}
+
+.cursor-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-xs;
+  border-radius: $border-radius-sm;
+  background: $background-color;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $divider-color;
+  }
+
+  &.selected {
+    background: rgba($primary-color, 0.1);
+    border: 1px solid $primary-color;
+  }
+}
+
+.cursor-color {
+  width: 4px;
+  height: 32px;
+  border-radius: 2px;
+}
+
+.cursor-info {
+  flex: 1;
+  min-width: 0;
+  cursor: pointer;
+
+  .cursor-name {
+    display: block;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $text-primary;
+  }
+
+  .cursor-time {
+    display: block;
+    font-size: 0.75rem;
+    color: $text-secondary;
+  }
+}
+
+.time-edit {
+  flex: 0 0 160px;
+  padding: 4px 8px;
+  border: 1px solid $border-color;
+  border-radius: $border-radius-sm;
+  font-size: 0.75rem;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+  }
+}
+
+.delta-display {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-sm;
+  background: linear-gradient(135deg, rgba($primary-color, 0.1), rgba($accent-color, 0.1));
+  border-radius: $border-radius-md;
+  border: 1px solid rgba($primary-color, 0.2);
+
+  mat-icon {
+    color: $primary-color;
+  }
+
+  .delta-info {
+    .delta-label {
+      display: block;
+      font-size: 0.75rem;
+      color: $text-secondary;
+    }
+
+    .delta-value {
+      display: block;
+      font-size: 1rem;
+      font-weight: 600;
+      color: $primary-color;
+    }
+  }
+}
+
+.hint {
+  font-size: 0.75rem;
+  color: $text-secondary;
+  text-align: center;
+  margin: $spacing-xs 0 0 0;
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing-md;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 2rem;
+    width: 32px;
+    height: 32px;
+    opacity: 0.5;
+  }
+
+  p {
+    margin: $spacing-xs 0 0 0;
+    font-size: 0.875rem;
+  }
+}

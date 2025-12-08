@@ -1,0 +1,13 @@
+<div class="figure-grid">
+  @for (figure of figures; track trackByFigureId($index, figure)) {
+    <app-figure-container
+      [figure]="figure"
+      (remove)="onRemoveFigure(figure.id)">
+    </app-figure-container>
+  }
+
+  <div class="add-figure-card" (click)="onAddFigure()">
+    <mat-icon>add</mat-icon>
+    <span>Add Figure</span>
+  </div>
+</div>

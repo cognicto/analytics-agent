@@ -1,0 +1,149 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.figure-container {
+  @include card;
+  display: flex;
+  flex-direction: column;
+  min-height: 350px;
+  overflow: hidden;
+
+  &.expanded {
+    min-height: 450px;
+  }
+}
+
+.figure-header {
+  @include figure-header;
+  padding: $spacing-sm $spacing-md;
+  flex-shrink: 0;
+}
+
+.figure-title {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  font-weight: 500;
+  cursor: pointer;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+    color: $primary-color;
+  }
+
+  &:hover {
+    color: $primary-color;
+  }
+}
+
+.figure-actions {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+}
+
+.figure-body {
+  flex: 1;
+  display: flex;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.figure-content {
+  flex: 1;
+  min-height: 250px;
+  min-width: 0;
+  padding: $spacing-sm;
+}
+
+.figure-panels {
+  width: 320px;
+  min-width: 320px;
+  border-left: 1px solid $divider-color;
+  background: $background-color;
+  overflow-y: auto;
+
+  mat-tab-group {
+    height: 100%;
+
+    ::ng-deep {
+      .mat-mdc-tab-header {
+        --mat-tab-header-label-text-size: 0.75rem;
+      }
+
+      .mat-mdc-tab {
+        min-width: 0;
+        padding: 0 12px;
+
+        .mdc-tab__content {
+          gap: 4px;
+
+          mat-icon {
+            font-size: 16px;
+            width: 16px;
+            height: 16px;
+          }
+        }
+      }
+
+      .mat-mdc-tab-body-wrapper {
+        flex: 1;
+        overflow: hidden;
+      }
+
+      .mat-mdc-tab-body-content {
+        overflow-y: auto;
+      }
+    }
+  }
+}
+
+.figure-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-sm;
+  padding: $spacing-sm $spacing-md;
+  border-top: 1px solid $divider-color;
+  background: $background-color;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: $font-size-sm;
+  padding: 2px $spacing-xs;
+  border-radius: $border-radius-sm;
+  cursor: pointer;
+  @include smooth-transition;
+
+  &:hover {
+    background: rgba($primary-color, 0.1);
+  }
+
+  &.hidden {
+    opacity: 0.4;
+  }
+}
+
+.legend-color {
+  width: 12px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+.legend-name {
+  @include truncate;
+  max-width: 120px;
+}
+
+// Menu styling
+::ng-deep .danger {
+  color: $warn-color !important;
+
+  mat-icon {
+    color: $warn-color !important;
+  }
+}

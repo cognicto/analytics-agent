@@ -1,0 +1,84 @@
+<div class="sidebar-container">
+  <!-- Asset Selector -->
+  <div class="sidebar-section">
+    <h3 class="section-title">
+      <mat-icon>business</mat-icon>
+      Asset
+    </h3>
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-select
+        [value]="selectedAssetId$ | async"
+        (selectionChange)="onAssetSelect($event.value)"
+        placeholder="Select asset">
+        <mat-option [value]="null">All Assets</mat-option>
+        @for (asset of assets$ | async; track asset.id) {
+          <mat-option [value]="asset.id">{{ asset.name || asset.id }}</mat-option>
+        }
+      </mat-select>
+    </mat-form-field>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Time Range -->
+  <div class="sidebar-section">
+    <h3 class="section-title">
+      <mat-icon>schedule</mat-icon>
+      Time Range
+    </h3>
+
+    <mat-chip-listbox class="time-chips" [value]="relativeTimeValue$ | async">
+      @for (option of relativeTimeOptions; track option.value) {
+        <mat-chip-option
+          [value]="option.value"
+          (click)="onTimeRangeSelect(option.value)">
+          {{ option.label }}
+        </mat-chip-option>
+      }
+    </mat-chip-listbox>
+
+    <div class="sync-toggle">
+      <button
+        mat-stroked-button
+        [color]="(syncEnabled$ | async) ? 'primary' : undefined"
+        (click)="onToggleSync()"
+        matTooltip="Sync time range across all figures">
+        <mat-icon>{{ (syncEnabled$ | async) ? 'link' : 'link_off' }}</mat-icon>
+        {{ (syncEnabled$ | async) ? 'Synced' : 'Not Synced' }}
+      </button>
+    </div>
+  </div>
+
+  <mat-divider></mat-divider>
+
+  <!-- Sensors List -->
+  <div class="sidebar-section sensors-section">
+    <h3 class="section-title">
+      <mat-icon>sensors</mat-icon>
+      Available Sensors
+    </h3>
+
+    @if ((sensors$ | async)?.length) {
+      <mat-nav-list class="sensors-list">
+        @for (sensor of sensors$ | async; track sensor.name) {
+          <mat-list-item (click)="onSensorClick(sensor.name, currentAssetId)">
+            <mat-icon matListItemIcon>show_chart</mat-icon>
+            <div matListItemTitle>{{ sensor.displayName || sensor.name }}</div>
+            @if (sensor.unit) {
+              <div matListItemLine class="sensor-unit">{{ sensor.unit }}</div>
+            }
+            <button mat-icon-button matListItemMeta matTooltip="Add to figure">
+              <mat-icon>add_chart</mat-icon>
+            </button>
+          </mat-list-item>
+        }
+      </mat-nav-list>
+    } @else {
+      <div class="empty-sensors">
+        <mat-icon>info</mat-icon>
+        <p>No sensors available</p>
+        <p class="hint">Upload a CSV file to add sensors</p>
+      </div>
+    }
+  </div>
+</div>

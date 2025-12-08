@@ -1,0 +1,127 @@
+@use '../../../../../styles/variables' as *;
+
+.annotation-panel {
+  padding: $spacing-sm;
+
+  .panel-title {
+    display: flex;
+    align-items: center;
+    gap: $spacing-xs;
+    margin: 0 0 $spacing-sm 0;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: $text-secondary;
+
+    mat-icon {
+      font-size: 1.125rem;
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+.add-annotation {
+  display: flex;
+  gap: $spacing-xs;
+  align-items: flex-start;
+  margin-bottom: $spacing-sm;
+
+  .time-input {
+    flex: 0 0 180px;
+  }
+
+  .text-input {
+    flex: 1;
+  }
+
+  mat-form-field {
+    ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+  }
+}
+
+.annotation-list {
+  max-height: 200px;
+  overflow-y: auto;
+
+  mat-list-item {
+    height: auto !important;
+    padding: $spacing-xs 0;
+
+    &:not(:last-child) {
+      border-bottom: 1px solid $border-color;
+    }
+  }
+}
+
+.annotation-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  gap: $spacing-sm;
+}
+
+.annotation-content {
+  flex: 1;
+  min-width: 0;
+
+  .annotation-time {
+    display: block;
+    font-size: 0.75rem;
+    color: $text-secondary;
+    margin-bottom: 2px;
+  }
+
+  .annotation-text {
+    display: block;
+    font-size: 0.875rem;
+    color: $text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+.annotation-actions {
+  display: flex;
+  gap: 0;
+
+  button {
+    transform: scale(0.8);
+  }
+}
+
+.editing-row {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  width: 100%;
+
+  mat-form-field {
+    flex: 1;
+
+    ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+  }
+}
+
+.empty-state {
+  text-align: center;
+  padding: $spacing-md;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 2rem;
+    width: 32px;
+    height: 32px;
+    opacity: 0.5;
+  }
+
+  p {
+    margin: $spacing-xs 0 0 0;
+    font-size: 0.875rem;
+  }
+}

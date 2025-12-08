@@ -1,0 +1,107 @@
+<h2 mat-dialog-title>
+  <mat-icon>upload_file</mat-icon>
+  Upload CSV Data
+</h2>
+
+<mat-dialog-content>
+  @if (!state.success) {
+    <!-- Drop Zone -->
+    <div class="drop-zone"
+         [class.dragging]="isDragging"
+         [class.has-file]="state.file"
+         (dragover)="onDragOver($event)"
+         (dragleave)="onDragLeave($event)"
+         (drop)="onDrop($event)">
+
+      @if (!state.file) {
+        <mat-icon class="upload-icon">cloud_upload</mat-icon>
+        <p class="drop-text">Drag and drop your CSV file here</p>
+        <p class="drop-hint">or</p>
+        <button mat-stroked-button color="primary" (click)="fileInput.click()">
+          Browse Files
+        </button>
+        <input #fileInput type="file" accept=".csv" hidden (change)="onFileSelect($event)">
+      } @else {
+        <div class="file-info">
+          <mat-icon class="file-icon">description</mat-icon>
+          <div class="file-details">
+            <span class="file-name">{{ state.file.name }}</span>
+            <span class="file-size">{{ formatFileSize(state.file.size) }}</span>
+          </div>
+          <button mat-icon-button (click)="removeFile()">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+
+    <!-- Asset ID Input -->
+    <mat-form-field appearance="outline" class="asset-input">
+      <mat-label>Asset ID (optional)</mat-label>
+      <input matInput [(ngModel)]="state.assetId" placeholder="e.g., A123">
+      <mat-hint>Leave empty to auto-detect from CSV or use default</mat-hint>
+    </mat-form-field>
+
+    <!-- Error Message -->
+    @if (state.error) {
+      <div class="error-message">
+        <mat-icon>error</mat-icon>
+        <span>{{ state.error }}</span>
+      </div>
+    }
+
+    <!-- Progress Bar -->
+    @if (state.uploading) {
+      <mat-progress-bar mode="indeterminate" class="upload-progress"></mat-progress-bar>
+    }
+  } @else {
+    <!-- Success State -->
+    <div class="success-state">
+      <mat-icon class="success-icon">check_circle</mat-icon>
+      <h3>Upload Complete!</h3>
+
+      @if (state.result) {
+        <div class="result-details">
+          <p class="result-summary">
+            Imported {{ state.result.sensors.length }} sensor(s)
+          </p>
+
+          <div class="sensors-list">
+            @for (sensor of state.result.sensors; track sensor.name) {
+              <div class="sensor-item">
+                <mat-icon>sensors</mat-icon>
+                <span class="sensor-name">{{ sensor.name }}</span>
+                <span class="sensor-rows">{{ sensor.rows }} rows</span>
+              </div>
+            }
+          </div>
+
+          @if (state.result.timeRange.start && state.result.timeRange.end) {
+            <p class="time-range">
+              <mat-icon>schedule</mat-icon>
+              {{ state.result.timeRange.start | date:'short' }} -
+              {{ state.result.timeRange.end | date:'short' }}
+            </p>
+          }
+        </div>
+      }
+    </div>
+  }
+</mat-dialog-content>
+
+<mat-dialog-actions align="end">
+  @if (!state.success) {
+    <button mat-button (click)="onClose()">Cancel</button>
+    <button mat-raised-button color="primary"
+            [disabled]="!state.file || state.uploading"
+            (click)="onUpload()">
+      <ng-container *ngIf="state.uploading; else uploadText">
+        <mat-icon class="spinning">sync</mat-icon>
+        Uploading...
+      </ng-container>
+      <ng-template #uploadText>Upload</ng-template>
+    </button>
+  } @else {
+    <button mat-raised-button color="primary" (click)="onClose()">Done</button>
+  }
+</mat-dialog-actions>

@@ -1,0 +1,68 @@
+<div class="cursor-panel">
+  <h4 class="panel-title">
+    <mat-icon>straighten</mat-icon>
+    Cursors
+  </h4>
+
+  <div class="add-cursor">
+    <mat-form-field appearance="outline" class="name-input">
+      <mat-label>Name</mat-label>
+      <input matInput [(ngModel)]="newCursorName" placeholder="Cursor A">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="time-input">
+      <mat-label>Time</mat-label>
+      <input matInput type="datetime-local" [(ngModel)]="newCursorTime">
+    </mat-form-field>
+
+    <button mat-icon-button color="primary" (click)="onAdd()"
+            [disabled]="!newCursorName.trim() || !newCursorTime"
+            matTooltip="Add cursor">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+
+  @if (cursors.length) {
+    <div class="cursor-list">
+      @for (cursor of cursors; track cursor.id; let i = $index) {
+        <div class="cursor-item" [class.selected]="isCursorSelected(cursor.id)">
+          <div class="cursor-color" [style.background-color]="getCursorColor(i)"></div>
+
+          <div class="cursor-info" (click)="toggleCursorSelection(cursor.id)">
+            <span class="cursor-name">{{ cursor.name }}</span>
+            <span class="cursor-time">{{ formatTime(cursor.time) }}</span>
+          </div>
+
+          <input type="datetime-local"
+                 [value]="cursor.time"
+                 (change)="onTimeChange(cursor, $event)"
+                 class="time-edit">
+
+          <button mat-icon-button color="warn" (click)="onRemove(cursor.id)" matTooltip="Remove">
+            <mat-icon>delete</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+
+    @if (delta) {
+      <div class="delta-display">
+        <mat-icon>compare_arrows</mat-icon>
+        <div class="delta-info">
+          <span class="delta-label">Time Delta:</span>
+          <span class="delta-value">{{ delta.timeDeltaFormatted }}</span>
+        </div>
+      </div>
+    }
+
+    @if (cursors.length >= 2 && !delta) {
+      <p class="hint">Select two cursors to measure delta</p>
+    }
+  } @else {
+    <div class="empty-state">
+      <mat-icon>straighten</mat-icon>
+      <p>No cursors yet</p>
+      <p class="hint">Add cursors to measure time differences</p>
+    </div>
+  }
+</div>

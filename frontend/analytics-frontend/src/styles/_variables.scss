@@ -1,0 +1,96 @@
+// Color Palette
+$primary-color: #1976d2;
+$primary-light: #42a5f5;
+$primary-dark: #1565c0;
+
+$accent-color: #4ecdc4;
+$accent-light: #7eddd6;
+$accent-dark: #26a69a;
+
+$warn-color: #ff6b6b;
+$warn-light: #ff8a80;
+$warn-dark: #e53935;
+
+$success-color: #4caf50;
+$info-color: #2196f3;
+
+// Neutral Colors
+$background-color: #fafafa;
+$surface-color: #ffffff;
+$border-color: #e0e0e0;
+$divider-color: #eeeeee;
+
+$text-primary: #212121;
+$text-secondary: #757575;
+$text-disabled: #bdbdbd;
+
+// Dark Theme Colors
+$dark-background: #121212;
+$dark-surface: #1e1e1e;
+$dark-border: #333333;
+
+// Chart Colors
+$chart-colors: (
+  1: #1976d2,
+  2: #ff6b6b,
+  3: #4ecdc4,
+  4: #ffeb3b,
+  5: #9c27b0,
+  6: #ff9800,
+  7: #4caf50,
+  8: #e91e63,
+  9: #00bcd4,
+  10: #795548
+);
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+$spacing-xxl: 48px;
+
+// Border Radius
+$border-radius-sm: 4px;
+$border-radius-md: 8px;
+$border-radius-lg: 12px;
+$border-radius-xl: 16px;
+
+// Shadows
+$shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.12), 0 1px 2px rgba(0, 0, 0, 0.24);
+$shadow-md: 0 3px 6px rgba(0, 0, 0, 0.15), 0 2px 4px rgba(0, 0, 0, 0.12);
+$shadow-lg: 0 10px 20px rgba(0, 0, 0, 0.15), 0 3px 6px rgba(0, 0, 0, 0.10);
+
+// Typography
+$font-family-base: 'Roboto', 'Helvetica Neue', sans-serif;
+$font-family-mono: 'Roboto Mono', 'Consolas', monospace;
+
+$font-size-xs: 10px;
+$font-size-sm: 12px;
+$font-size-md: 14px;
+$font-size-lg: 16px;
+$font-size-xl: 20px;
+$font-size-xxl: 24px;
+
+// Layout
+$header-height: 64px;
+$sidebar-width: 280px;
+$sidebar-collapsed-width: 64px;
+
+// Z-Index
+$z-index-dropdown: 1000;
+$z-index-modal: 1050;
+$z-index-tooltip: 1100;
+
+// Transitions
+$transition-fast: 150ms ease-in-out;
+$transition-normal: 250ms ease-in-out;
+$transition-slow: 350ms ease-in-out;
+
+// Breakpoints
+$breakpoint-sm: 576px;
+$breakpoint-md: 768px;
+$breakpoint-lg: 992px;
+$breakpoint-xl: 1200px;
+$breakpoint-xxl: 1400px;

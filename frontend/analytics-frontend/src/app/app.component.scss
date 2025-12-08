@@ -1,0 +1,27 @@
+@use '../styles/variables' as *;
+@use '../styles/mixins' as *;
+
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.sidenav-container {
+  flex: 1;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: $sidebar-width;
+  background: $surface-color;
+  border-right: 1px solid $border-color;
+}
+
+.main-content {
+  background: $background-color;
+  padding: $spacing-md;
+  overflow: auto;
+  @include custom-scrollbar;
+}

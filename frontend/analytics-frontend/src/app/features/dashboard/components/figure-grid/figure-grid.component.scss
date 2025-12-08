@@ -1,0 +1,45 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.figure-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(500px, 1fr));
+  gap: $spacing-md;
+  padding: $spacing-sm;
+}
+
+.add-figure-card {
+  @include card;
+  @include flex-center;
+  @include flex-column;
+  min-height: 300px;
+  cursor: pointer;
+  border: 2px dashed $border-color;
+  background: transparent;
+  color: $text-secondary;
+  @include smooth-transition;
+
+  &:hover {
+    border-color: $primary-color;
+    color: $primary-color;
+    background: rgba($primary-color, 0.02);
+  }
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: $spacing-sm;
+  }
+
+  span {
+    font-size: $font-size-md;
+    font-weight: 500;
+  }
+}
+
+@media (max-width: $breakpoint-md) {
+  .figure-grid {
+    grid-template-columns: 1fr;
+  }
+}

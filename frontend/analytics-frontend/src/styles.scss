@@ -1,0 +1,99 @@
+@use 'styles/variables' as *;
+@use 'styles/mixins' as *;
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: $font-family-base;
+  font-size: $font-size-md;
+  color: $text-primary;
+  background-color: $background-color;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+// Global Utility Classes
+.flex-center { @include flex-center; }
+.flex-between { @include flex-between; }
+.flex-column { @include flex-column; }
+
+// Spacing Utilities
+.mt-sm { margin-top: $spacing-sm; }
+.mt-md { margin-top: $spacing-md; }
+.mt-lg { margin-top: $spacing-lg; }
+.mb-sm { margin-bottom: $spacing-sm; }
+.mb-md { margin-bottom: $spacing-md; }
+.mb-lg { margin-bottom: $spacing-lg; }
+.p-sm { padding: $spacing-sm; }
+.p-md { padding: $spacing-md; }
+.p-lg { padding: $spacing-lg; }
+
+// Text Utilities
+.text-primary { color: $text-primary; }
+.text-secondary { color: $text-secondary; }
+.text-accent { color: $accent-color; }
+.text-warn { color: $warn-color; }
+.text-truncate { @include truncate; }
+
+// Card Utility
+.card { @include card; }
+
+// Scrollbar Styling
+body {
+  @include custom-scrollbar;
+}
+
+// Angular Material Overrides
+.mat-mdc-snack-bar-container {
+  &.success-snackbar {
+    --mdc-snackbar-container-color: #{$success-color};
+    --mat-snack-bar-button-color: #{$surface-color};
+  }
+
+  &.error-snackbar {
+    --mdc-snackbar-container-color: #{$warn-color};
+    --mat-snack-bar-button-color: #{$surface-color};
+  }
+}
+
+// Chart Tooltip Styling
+.plotly-tooltip {
+  background: $surface-color !important;
+  border: 1px solid $border-color !important;
+  border-radius: $border-radius-sm !important;
+  box-shadow: $shadow-md !important;
+  padding: $spacing-sm !important;
+  font-family: $font-family-base !important;
+}
+
+// Loading Overlay
+.loading-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(255, 255, 255, 0.8);
+  @include flex-center;
+  z-index: $z-index-modal;
+}
+
+// Empty State
+.empty-state {
+  @include flex-center;
+  @include flex-column;
+  padding: $spacing-xxl;
+  color: $text-secondary;
+  text-align: center;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    margin-bottom: $spacing-md;
+    opacity: 0.5;
+  }
+}

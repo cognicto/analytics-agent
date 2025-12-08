@@ -1,0 +1,30 @@
+<div class="dashboard-container">
+  @if (hasFigures$ | async) {
+    <app-figure-grid [figures]="(figures$ | async) || []"></app-figure-grid>
+  } @else {
+    <div class="empty-state">
+      <mat-icon>insert_chart</mat-icon>
+      <h2>No Figures Yet</h2>
+      <p>Start by asking a question in the search bar above, or create a new figure manually.</p>
+      <div class="action-buttons">
+        <button mat-raised-button color="primary" (click)="onCreateFigure()">
+          <mat-icon>add</mat-icon>
+          Create Figure
+        </button>
+        <button mat-stroked-button color="accent" (click)="onCreateDemoFigure()">
+          <mat-icon>science</mat-icon>
+          Create Demo Figure
+        </button>
+      </div>
+
+      <div class="example-queries">
+        <h4>Try asking:</h4>
+        <ul>
+          <li>"Show temperature sensor for asset A123 from last week"</li>
+          <li>"Create a new figure with pressure and flow sensors"</li>
+          <li>"Add a 10-point moving average of temperature"</li>
+        </ul>
+      </div>
+    </div>
+  }
+</div>

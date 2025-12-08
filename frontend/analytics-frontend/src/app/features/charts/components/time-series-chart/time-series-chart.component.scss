@@ -1,0 +1,69 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.chart-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 250px;
+}
+
+.chart-container {
+  width: 100%;
+  height: 100%;
+}
+
+.no-data-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  @include flex-center;
+  @include flex-column;
+  background: rgba($background-color, 0.9);
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    opacity: 0.3;
+    margin-bottom: $spacing-sm;
+  }
+
+  p {
+    margin: 0;
+
+    &.hint {
+      font-size: $font-size-sm;
+      opacity: 0.7;
+    }
+  }
+}
+
+// Plotly overrides
+::ng-deep {
+  .modebar {
+    top: 0 !important;
+    right: 0 !important;
+  }
+
+  .modebar-btn {
+    color: $text-secondary !important;
+
+    &:hover {
+      color: $primary-color !important;
+    }
+
+    &.active {
+      color: $primary-color !important;
+    }
+  }
+
+  .hoverlayer {
+    .hovertext {
+      font-family: $font-family-base !important;
+    }
+  }
+}

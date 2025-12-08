@@ -1,0 +1,20 @@
+<div class="app-container">
+  <app-header
+    [sidebarOpen]="sidebarOpen"
+    (toggleSidebar)="toggleSidebar()">
+  </app-header>
+
+  <mat-sidenav-container class="sidenav-container">
+    <mat-sidenav
+      #sidenav
+      [opened]="sidebarOpen"
+      mode="side"
+      class="sidebar">
+      <app-sidebar></app-sidebar>
+    </mat-sidenav>
+
+    <mat-sidenav-content class="main-content">
+      <router-outlet></router-outlet>
+    </mat-sidenav-content>
+  </mat-sidenav-container>
+</div>

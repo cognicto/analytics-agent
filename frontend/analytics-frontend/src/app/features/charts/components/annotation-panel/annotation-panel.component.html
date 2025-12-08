@@ -1,0 +1,66 @@
+<div class="annotation-panel">
+  <h4 class="panel-title">
+    <mat-icon>bookmark</mat-icon>
+    Annotations
+  </h4>
+
+  <div class="add-annotation">
+    <mat-form-field appearance="outline" class="time-input">
+      <mat-label>Time</mat-label>
+      <input matInput type="datetime-local" [(ngModel)]="newAnnotationTime">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="text-input">
+      <mat-label>Annotation text</mat-label>
+      <input matInput [(ngModel)]="newAnnotationText" placeholder="Enter annotation...">
+    </mat-form-field>
+
+    <button mat-icon-button color="primary" (click)="onAdd()"
+            [disabled]="!newAnnotationText.trim() || !newAnnotationTime"
+            matTooltip="Add annotation">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+
+  @if (annotations.length) {
+    <mat-list class="annotation-list">
+      @for (annotation of annotations; track annotation.id) {
+        <mat-list-item>
+          @if (editingId === annotation.id) {
+            <div class="editing-row">
+              <mat-form-field appearance="outline">
+                <input matInput [(ngModel)]="editingText" (keyup.enter)="onSaveEdit()">
+              </mat-form-field>
+              <button mat-icon-button color="primary" (click)="onSaveEdit()" matTooltip="Save">
+                <mat-icon>check</mat-icon>
+              </button>
+              <button mat-icon-button (click)="cancelEdit()" matTooltip="Cancel">
+                <mat-icon>close</mat-icon>
+              </button>
+            </div>
+          } @else {
+            <div class="annotation-row">
+              <div class="annotation-content">
+                <span class="annotation-time">{{ formatTime(annotation.time) }}</span>
+                <span class="annotation-text">{{ annotation.text }}</span>
+              </div>
+              <div class="annotation-actions">
+                <button mat-icon-button (click)="onStartEdit(annotation)" matTooltip="Edit">
+                  <mat-icon>edit</mat-icon>
+                </button>
+                <button mat-icon-button color="warn" (click)="onRemove(annotation.id)" matTooltip="Remove">
+                  <mat-icon>delete</mat-icon>
+                </button>
+              </div>
+            </div>
+          }
+        </mat-list-item>
+      }
+    </mat-list>
+  } @else {
+    <div class="empty-state">
+      <mat-icon>bookmark_border</mat-icon>
+      <p>No annotations yet</p>
+    </div>
+  }
+</div>

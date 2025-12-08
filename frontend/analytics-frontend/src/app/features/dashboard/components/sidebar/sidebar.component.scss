@@ -1,0 +1,114 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.sidebar-container {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+.sidebar-section {
+  padding: $spacing-md;
+
+  &.sensors-section {
+    flex: 1;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.section-title {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  margin: 0 0 $spacing-md 0;
+  font-size: $font-size-sm;
+  font-weight: 500;
+  color: $text-secondary;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.full-width {
+  width: 100%;
+
+  ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+    display: none;
+  }
+}
+
+.time-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-md;
+
+  mat-chip-option {
+    font-size: $font-size-sm;
+  }
+}
+
+.sync-toggle {
+  button {
+    width: 100%;
+
+    mat-icon {
+      margin-right: $spacing-xs;
+    }
+  }
+}
+
+.sensors-list {
+  flex: 1;
+  overflow-y: auto;
+  @include custom-scrollbar;
+  margin: 0 (-$spacing-md);
+  padding: 0;
+
+  mat-list-item {
+    cursor: pointer;
+
+    &:hover {
+      background: rgba($primary-color, 0.05);
+    }
+  }
+
+  .sensor-unit {
+    color: $text-secondary;
+    font-size: $font-size-sm;
+  }
+}
+
+.empty-sensors {
+  @include flex-center;
+  @include flex-column;
+  padding: $spacing-xl;
+  text-align: center;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 48px;
+    width: 48px;
+    height: 48px;
+    opacity: 0.3;
+    margin-bottom: $spacing-md;
+  }
+
+  p {
+    margin: 0;
+  }
+
+  .hint {
+    font-size: $font-size-sm;
+    margin-top: $spacing-xs;
+    opacity: 0.7;
+  }
+}

@@ -1,0 +1,69 @@
+<mat-toolbar class="header">
+  <div class="header-left">
+    <button mat-icon-button (click)="onToggleSidebar()" matTooltip="Toggle sidebar">
+      <mat-icon>{{ sidebarOpen ? 'menu_open' : 'menu' }}</mat-icon>
+    </button>
+
+    <div class="app-title">
+      <mat-icon class="app-icon">analytics</mat-icon>
+      <span>Time Series Analytics</span>
+    </div>
+  </div>
+
+  <div class="query-container">
+    <mat-form-field appearance="outline" class="query-input">
+      <mat-icon matPrefix>search</mat-icon>
+      <input
+        matInput
+        [(ngModel)]="queryText"
+        (keydown)="onKeyDown($event)"
+        placeholder="Ask a question... (e.g., 'Show temperature for asset A123 from last week')"
+        [disabled]="!!(isProcessing$ | async)">
+      @if (isProcessing$ | async) {
+        <mat-spinner matSuffix diameter="20"></mat-spinner>
+      } @else {
+        <button mat-icon-button matSuffix (click)="onSubmitQuery()" [disabled]="!queryText.trim()">
+          <mat-icon>send</mat-icon>
+        </button>
+      }
+    </mat-form-field>
+  </div>
+
+  <div class="header-right">
+    <div class="session-info">
+      <mat-icon>folder</mat-icon>
+      <span class="session-name">{{ sessionName$ | async }}</span>
+    </div>
+
+    <button mat-icon-button [matMenuTriggerFor]="sessionMenu" matTooltip="Session options">
+      <mat-icon>more_vert</mat-icon>
+    </button>
+
+    <mat-menu #sessionMenu="matMenu">
+      <button mat-menu-item (click)="onNewSession()">
+        <mat-icon>add</mat-icon>
+        <span>New Session</span>
+      </button>
+      <button mat-menu-item (click)="onSaveSession()">
+        <mat-icon>save</mat-icon>
+        <span>Save Session</span>
+      </button>
+      <button mat-menu-item>
+        <mat-icon>folder_open</mat-icon>
+        <span>Load Session</span>
+      </button>
+      <mat-divider></mat-divider>
+      <button mat-menu-item (click)="onUploadCsv()">
+        <mat-icon>upload_file</mat-icon>
+        <span>Upload CSV</span>
+      </button>
+    </mat-menu>
+  </div>
+</mat-toolbar>
+
+@if (lastMessage$ | async; as message) {
+  <div class="status-bar">
+    <mat-icon>info</mat-icon>
+    <span>{{ message }}</span>
+  </div>
+}

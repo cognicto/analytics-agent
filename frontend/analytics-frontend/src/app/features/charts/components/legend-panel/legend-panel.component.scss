@@ -1,0 +1,135 @@
+@use '../../../../../styles/variables' as *;
+@use '../../../../../styles/mixins' as *;
+
+.legend-panel {
+  padding: $spacing-sm;
+}
+
+.panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: $spacing-sm;
+}
+
+.panel-title {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 1.125rem;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.add-derived-form {
+  background: $background-color;
+  padding: $spacing-sm;
+  border-radius: $border-radius-sm;
+  margin-bottom: $spacing-md;
+  border: 1px solid $border-color;
+
+  .full-width {
+    width: 100%;
+    margin-bottom: $spacing-xs;
+
+    ::ng-deep .mat-mdc-form-field-subscript-wrapper {
+      display: none;
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: $spacing-sm;
+    margin-top: $spacing-sm;
+  }
+}
+
+.series-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+}
+
+.series-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-xs;
+  border-radius: $border-radius-sm;
+  background: $background-color;
+  transition: all 0.2s ease;
+
+  &:hover {
+    background: $divider-color;
+  }
+
+  &.hidden {
+    opacity: 0.5;
+  }
+}
+
+.series-color {
+  width: 4px;
+  height: 24px;
+  border-radius: 2px;
+}
+
+.series-info {
+  flex: 1;
+  min-width: 0;
+
+  .series-name {
+    display: block;
+    font-size: 0.875rem;
+    color: $text-primary;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .series-type {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    font-size: 0.75rem;
+    color: $text-secondary;
+
+    mat-icon {
+      font-size: 0.75rem;
+      width: 12px;
+      height: 12px;
+    }
+  }
+}
+
+.empty-state {
+  @include flex-center;
+  @include flex-column;
+  text-align: center;
+  padding: $spacing-md;
+  color: $text-secondary;
+
+  mat-icon {
+    font-size: 2rem;
+    width: 32px;
+    height: 32px;
+    opacity: 0.5;
+  }
+
+  p {
+    margin: $spacing-xs 0 0 0;
+    font-size: 0.875rem;
+  }
+
+  .hint {
+    font-size: 0.75rem;
+  }
+}

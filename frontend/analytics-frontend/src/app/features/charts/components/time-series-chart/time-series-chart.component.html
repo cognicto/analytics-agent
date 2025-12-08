@@ -1,0 +1,11 @@
+<div class="chart-wrapper">
+  <div #chartContainer class="chart-container"></div>
+
+  @if (series.length === 0) {
+    <div class="no-data-overlay">
+      <mat-icon>show_chart</mat-icon>
+      <p>No data to display</p>
+      <p class="hint">Add a series using the menu or ask a question</p>
+    </div>
+  }
+</div>

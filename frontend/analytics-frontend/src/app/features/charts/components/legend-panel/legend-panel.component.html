@@ -1,0 +1,111 @@
+<div class="legend-panel">
+  <div class="panel-header">
+    <h4 class="panel-title">
+      <mat-icon>layers</mat-icon>
+      Series
+    </h4>
+    @if (series.length >= 1) {
+      <button mat-icon-button
+              color="primary"
+              (click)="showAddDerived = !showAddDerived"
+              matTooltip="Add derived series">
+        <mat-icon>{{ showAddDerived ? 'close' : 'add' }}</mat-icon>
+      </button>
+    }
+  </div>
+
+  @if (showAddDerived) {
+    <div class="add-derived-form">
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Transform Function</mat-label>
+        <mat-select [(ngModel)]="derivedForm.function">
+          @for (fn of transformFunctions; track fn.value) {
+            <mat-option [value]="fn.value">{{ fn.label }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>{{ requiresSecondSeries ? 'Series A' : 'Source Series' }}</mat-label>
+        <mat-select [(ngModel)]="derivedForm.series1Id">
+          @for (s of series; track s.id) {
+            <mat-option [value]="s.id">{{ s.name }}</mat-option>
+          }
+        </mat-select>
+      </mat-form-field>
+
+      @if (requiresSecondSeries) {
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Series B</mat-label>
+          <mat-select [(ngModel)]="derivedForm.series2Id">
+            @for (s of series; track s.id) {
+              <mat-option [value]="s.id" [disabled]="s.id === derivedForm.series1Id">
+                {{ s.name }}
+              </mat-option>
+            }
+          </mat-select>
+        </mat-form-field>
+      }
+
+      @if (requiresWindowSize) {
+        <mat-form-field appearance="outline" class="full-width">
+          <mat-label>Window Size</mat-label>
+          <input matInput type="number" [(ngModel)]="derivedForm.windowSize" min="2" max="100">
+        </mat-form-field>
+      }
+
+      <mat-form-field appearance="outline" class="full-width">
+        <mat-label>Name (optional)</mat-label>
+        <input matInput [(ngModel)]="derivedForm.name" placeholder="Auto-generated if empty">
+      </mat-form-field>
+
+      <div class="form-actions">
+        <button mat-stroked-button (click)="resetDerivedForm()">Cancel</button>
+        <button mat-raised-button color="primary"
+                [disabled]="!derivedForm.series1Id || (requiresSecondSeries && !derivedForm.series2Id)"
+                (click)="onCreateDerived()">
+          Create
+        </button>
+      </div>
+    </div>
+  }
+
+  @if (series.length) {
+    <div class="series-list">
+      @for (s of series; track s.id) {
+        <div class="series-item" [class.hidden]="!s.visible">
+          <div class="series-color" [style.background-color]="s.color"></div>
+
+          <mat-checkbox
+            [checked]="s.visible"
+            (change)="onToggleVisibility(s)"
+            color="primary">
+          </mat-checkbox>
+
+          <div class="series-info">
+            <span class="series-name">{{ s.name }}</span>
+            @if (s.seriesType === 'derived') {
+              <span class="series-type">
+                <mat-icon>functions</mat-icon>
+                {{ s.transformFunction }}
+              </span>
+            }
+          </div>
+
+          <button mat-icon-button
+                  color="warn"
+                  (click)="onRemove(s.id)"
+                  matTooltip="Remove series">
+            <mat-icon>close</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="empty-state">
+      <mat-icon>show_chart</mat-icon>
+      <p>No series added</p>
+      <p class="hint">Click "Create Demo Figure" to see sample data</p>
+    </div>
+  }
+</div>

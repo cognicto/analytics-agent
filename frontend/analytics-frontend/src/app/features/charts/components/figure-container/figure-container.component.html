@@ -1,0 +1,109 @@
+<div class="figure-container" [class.expanded]="panelOpen">
+  <div class="figure-header">
+    <div class="figure-title" (dblclick)="onEditTitle()">
+      <mat-icon>insert_chart</mat-icon>
+      <span>{{ figure.title }}</span>
+    </div>
+
+    <div class="figure-actions">
+      <button mat-icon-button
+              [matTooltip]="panelOpen ? 'Hide panels' : 'Show panels'"
+              (click)="togglePanel()">
+        <mat-icon>{{ panelOpen ? 'chevron_right' : 'chevron_left' }}</mat-icon>
+      </button>
+
+      <button mat-icon-button matTooltip="More options" [matMenuTriggerFor]="figureMenu">
+        <mat-icon>more_vert</mat-icon>
+      </button>
+
+      <mat-menu #figureMenu="matMenu">
+        <button mat-menu-item (click)="onEditTitle()">
+          <mat-icon>edit</mat-icon>
+          <span>Edit Title</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item>
+          <mat-icon>download</mat-icon>
+          <span>Export as PNG</span>
+        </button>
+        <mat-divider></mat-divider>
+        <button mat-menu-item class="danger" (click)="onRemove()">
+          <mat-icon>delete</mat-icon>
+          <span>Remove Figure</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+
+  <div class="figure-body">
+    <div class="figure-content">
+      <app-time-series-chart
+        [figureId]="figure.id"
+        [series]="seriesList"
+        [annotations]="figure.annotations"
+        [cursors]="figure.cursors"
+        [timeRange]="(timeRange$ | async)!"
+        [layout]="figure.layout">
+      </app-time-series-chart>
+    </div>
+
+    @if (panelOpen) {
+      <div class="figure-panels">
+        <mat-tab-group>
+          <mat-tab>
+            <ng-template mat-tab-label>
+              <mat-icon>layers</mat-icon>
+              <span>Series</span>
+            </ng-template>
+            <app-legend-panel
+              [series]="seriesList"
+              [figureId]="figure.id"
+              (toggleVisibility)="onToggleSeriesVisibility($event)"
+              (removeSeries)="onRemoveSeries($event)"
+              (addDerivedSeries)="onAddDerivedSeries($event)">
+            </app-legend-panel>
+          </mat-tab>
+
+          <mat-tab>
+            <ng-template mat-tab-label>
+              <mat-icon>bookmark</mat-icon>
+              <span>Annotations</span>
+            </ng-template>
+            <app-annotation-panel
+              [annotations]="figure.annotations"
+              [figureId]="figure.id"
+              (addAnnotation)="onAddAnnotation($event)"
+              (removeAnnotation)="onRemoveAnnotation($event)"
+              (updateAnnotation)="onUpdateAnnotation($event)">
+            </app-annotation-panel>
+          </mat-tab>
+
+          <mat-tab>
+            <ng-template mat-tab-label>
+              <mat-icon>straighten</mat-icon>
+              <span>Cursors</span>
+            </ng-template>
+            <app-cursor-panel
+              [cursors]="figure.cursors"
+              [figureId]="figure.id"
+              (addCursor)="onAddCursor($event)"
+              (removeCursor)="onRemoveCursor($event)"
+              (updateCursor)="onUpdateCursor($event)">
+            </app-cursor-panel>
+          </mat-tab>
+        </mat-tab-group>
+      </div>
+    }
+  </div>
+
+  @if (seriesList.length > 0 && !panelOpen) {
+    <div class="figure-legend">
+      @for (s of seriesList; track s.id) {
+        <div class="legend-item" [class.hidden]="!s.visible">
+          <span class="legend-color" [style.background-color]="s.color"></span>
+          <span class="legend-name">{{ s.name }}</span>
+        </div>
+      }
+    </div>
+  }
+</div>

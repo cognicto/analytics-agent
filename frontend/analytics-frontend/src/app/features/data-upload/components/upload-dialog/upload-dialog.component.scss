@@ -1,0 +1,201 @@
+@use '../../../../../styles/variables' as *;
+
+h2[mat-dialog-title] {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  mat-icon {
+    color: $primary-color;
+  }
+}
+
+mat-dialog-content {
+  min-width: 400px;
+  padding: $spacing-md !important;
+}
+
+.drop-zone {
+  border: 2px dashed $border-color;
+  border-radius: $border-radius-lg;
+  padding: $spacing-xl;
+  text-align: center;
+  transition: all 0.3s ease;
+  background: $background-color;
+  margin-bottom: $spacing-md;
+
+  &.dragging {
+    border-color: $primary-color;
+    background: rgba($primary-color, 0.05);
+  }
+
+  &.has-file {
+    padding: $spacing-md;
+    border-style: solid;
+    border-color: $success-color;
+    background: rgba($success-color, 0.05);
+  }
+}
+
+.upload-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  color: $text-secondary;
+  margin-bottom: $spacing-sm;
+}
+
+.drop-text {
+  font-size: 1rem;
+  color: $text-primary;
+  margin: 0 0 $spacing-xs 0;
+}
+
+.drop-hint {
+  font-size: 0.875rem;
+  color: $text-secondary;
+  margin: $spacing-sm 0;
+}
+
+.file-info {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+
+  .file-icon {
+    font-size: 32px;
+    width: 32px;
+    height: 32px;
+    color: $success-color;
+  }
+
+  .file-details {
+    flex: 1;
+    text-align: left;
+
+    .file-name {
+      display: block;
+      font-weight: 500;
+      color: $text-primary;
+    }
+
+    .file-size {
+      display: block;
+      font-size: 0.75rem;
+      color: $text-secondary;
+    }
+  }
+}
+
+.asset-input {
+  width: 100%;
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  padding: $spacing-sm;
+  background: rgba($warn-color, 0.1);
+  border-radius: $border-radius-sm;
+  color: $warn-color;
+  margin-top: $spacing-sm;
+
+  mat-icon {
+    font-size: 20px;
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.upload-progress {
+  margin-top: $spacing-md;
+}
+
+.success-state {
+  text-align: center;
+  padding: $spacing-lg;
+
+  .success-icon {
+    font-size: 64px;
+    width: 64px;
+    height: 64px;
+    color: $success-color;
+    margin-bottom: $spacing-sm;
+  }
+
+  h3 {
+    margin: 0 0 $spacing-md 0;
+    color: $text-primary;
+  }
+}
+
+.result-details {
+  text-align: left;
+  background: $background-color;
+  border-radius: $border-radius-md;
+  padding: $spacing-md;
+
+  .result-summary {
+    font-weight: 500;
+    color: $text-primary;
+    margin: 0 0 $spacing-sm 0;
+  }
+}
+
+.sensors-list {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-xs;
+  margin-bottom: $spacing-sm;
+}
+
+.sensor-item {
+  display: flex;
+  align-items: center;
+  gap: $spacing-sm;
+  padding: $spacing-xs;
+  background: $surface-color;
+  border-radius: $border-radius-sm;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+    color: $primary-color;
+  }
+
+  .sensor-name {
+    flex: 1;
+    font-weight: 500;
+  }
+
+  .sensor-rows {
+    font-size: 0.75rem;
+    color: $text-secondary;
+  }
+}
+
+.time-range {
+  display: flex;
+  align-items: center;
+  gap: $spacing-xs;
+  font-size: 0.875rem;
+  color: $text-secondary;
+  margin: $spacing-sm 0 0 0;
+
+  mat-icon {
+    font-size: 18px;
+    width: 18px;
+    height: 18px;
+  }
+}
+
+.spinning {
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
