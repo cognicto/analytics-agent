@@ -7,7 +7,7 @@ import { map, switchMap, withLatestFrom, catchError, filter } from 'rxjs/operato
 import * as FiguresActions from './figures.actions';
 import { AppState } from '../app.state';
 import { ApiService } from '../../core/services/api.service';
-import { Figure, defaultFigureLayout, Series } from '../../models';
+import { Figure, defaultFigureLayout, Series, Cursor } from '../../models';
 import { selectTimeRangeState } from '../time-range/time-range.selectors';
 
 @Injectable()
@@ -159,8 +159,8 @@ export class FiguresEffects {
           return FiguresActions.setFiguresError({ error: 'Figure not found' });
         }
 
-        const cursor1 = figure.cursors.find(c => c.id === action.cursor1Id);
-        const cursor2 = figure.cursors.find(c => c.id === action.cursor2Id);
+        const cursor1 = figure.cursors.find((c: Cursor) => c.id === action.cursor1Id);
+        const cursor2 = figure.cursors.find((c: Cursor) => c.id === action.cursor2Id);
 
         if (!cursor1 || !cursor2) {
           return FiguresActions.setFiguresError({ error: 'Cursor not found' });
@@ -177,7 +177,7 @@ export class FiguresEffects {
         const timeDeltaFormatted = `${hours}h ${minutes}m ${seconds}s`;
 
         // Calculate value deltas for each series
-        const seriesDeltas = figure.seriesOrder.map(seriesId => {
+        const seriesDeltas = figure.seriesOrder.map((seriesId: string) => {
           const series = figure.series[seriesId];
           if (!series || !series.data || series.data.length === 0) {
             return {

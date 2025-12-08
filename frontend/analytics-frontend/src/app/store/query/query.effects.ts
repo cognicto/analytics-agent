@@ -9,6 +9,7 @@ import { AppState } from '../app.state';
 import { ApiService } from '../../core/services/api.service';
 import { QueryActionProcessorService } from '../../core/services/query-action-processor.service';
 import { QueryRequest, QueryResponse } from '../../models';
+import { QueryHistoryItem } from './query.state';
 import { selectTimeRangeState } from '../time-range/time-range.selectors';
 import { selectFigureOrder } from '../figures/figures.selectors';
 
@@ -58,7 +59,7 @@ export class QueryEffects {
       ofType(QueryActions.replayQuery),
       withLatestFrom(this.store.select(state => state.query.history)),
       switchMap(([action, history]) => {
-        const historyItem = history.find(h => h.id === action.historyId);
+        const historyItem = history.find((h: QueryHistoryItem) => h.id === action.historyId);
         if (historyItem) {
           return of(QueryActions.submitQuery({ query: historyItem.query }));
         }

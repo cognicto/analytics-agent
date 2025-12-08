@@ -5,6 +5,7 @@ import { of } from 'rxjs';
 import { map, switchMap, catchError, withLatestFrom, tap } from 'rxjs/operators';
 
 import * as SessionActions from './session.actions';
+import { SessionSummary } from '../../models';
 import * as FiguresActions from '../figures/figures.actions';
 import * as TimeRangeActions from '../time-range/time-range.actions';
 import { AppState } from '../app.state';
@@ -47,7 +48,7 @@ export class SessionEffects {
       ofType(SessionActions.loadSessionByName),
       withLatestFrom(this.store.select(state => state.session.availableSessions)),
       switchMap(([action, sessions]) => {
-        const session = sessions.find(s => s.name.toLowerCase() === action.sessionName.toLowerCase());
+        const session = sessions.find((s: SessionSummary) => s.name.toLowerCase() === action.sessionName.toLowerCase());
         if (session) {
           return of(SessionActions.loadSession({ sessionId: session.id }));
         }

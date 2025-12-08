@@ -271,7 +271,7 @@ export class QueryActionProcessorService {
   }
 
   private handleListSensors(): void {
-    this.store.dispatch(SensorsActions.loadSensors());
+    this.store.dispatch(SensorsActions.loadSensors({}));
   }
 
   private handleListAssets(): void {
